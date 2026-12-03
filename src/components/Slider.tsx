@@ -27,7 +27,7 @@ export default function Slider() {
           {
             content: (
               <div className='flex flex-col'>
-                                <H4>
+                <H4>
                   Globally, women remain underrepresented in the judiciary with
                   significant regional variation
                 </H4>
@@ -43,7 +43,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-01.csv',
@@ -59,6 +59,8 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#04BAAB'],
                     animate: true,
+                    maxBarThickness: 32,
+                    height: 520,
                     refValues: [
                       {
                         value: 1,
@@ -67,7 +69,8 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 220,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
+                    truncateBy: innerWidth < 640 ? 20 : 0,
                     footNote: (
                       <div>
                         <P
@@ -144,7 +147,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-02.csv',
@@ -160,6 +163,8 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#F96445'],
                     animate: true,
+                    maxBarThickness: 64,
+                    height: 520,
                     refValues: [
                       {
                         value: 1,
@@ -168,7 +173,7 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 120,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
                     footNote: (
                       <div>
                         <P
@@ -223,7 +228,7 @@ export default function Slider() {
           {
             content: (
               <div className='flex flex-col'>
-                            <H4>
+                <H4>
                   Women remain disproportionately concentrated in lower-level
                   courts within the judiciary
                 </H4>
@@ -239,7 +244,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-03.csv',
@@ -255,6 +260,10 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#296DDF'],
                     animate: true,
+                    maxBarThickness: 64,
+                    height: 520,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
+                    truncateBy: innerWidth < 640 ? 15 : 0,
                     refValues: [
                       {
                         value: 1,
@@ -263,7 +272,6 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 180,
                     footNote: (
                       <div>
                         <P
@@ -333,26 +341,27 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px] [&_svg]:w-full [&_svg]:h-full'>
+              <div className='w-full h-full bg-primary-gray-100 [&_svg]:w-full [&_svg]:h-auto'>
                 <UnitChart
                   data={[
                     { label: 'Headed by a woman', value: 49 },
                     { label: 'Headed by a man', value: 178 },
                   ]}
-                  colors={['#934DB0', '#DFDFE3']}
+                  colors={['#04BAAB', '#DFDFE3']}
                   totalNoOfDots={227}
                   graphDescription={
-                      <div className='max-w-96'>
-                        <H2 className='text-[#934DB0]' marginBottom='none'>
-                          22%
-                        </H2>
-                        <P size='xl' marginBottom='none'>
-                          of countries and territories (49 of 227) have a woman as head of the highest court
-                        </P>
+                    <div className='max-w-96'>
+                      <H2 className='text-[#04BAAB]' marginBottom='none'>
+                        22%
+                      </H2>
+                      <P size='base-responsive' marginBottom='none'>
+                        of countries and territories (49 of 227) have a woman as
+                        head of the highest court
+                      </P>
                     </div>
                   }
-                  size={600}
-                  gridSize={20}
+                  size={450}
+                  gridSize={innerWidth < 640 ? 16 : 26}
                   unitPadding={3}
                   showColorScale={false}
                   footNote={
@@ -373,7 +382,6 @@ export default function Slider() {
             ),
           },
         ]}
-        vizWidth='base'
       />
     </div>
   );
