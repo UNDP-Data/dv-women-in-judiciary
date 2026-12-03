@@ -70,7 +70,7 @@ export default function Slider() {
                     ],
                     showTicks: false,
                     leftMargin: innerWidth < 640 ? 96 : 120,
-                    truncateBy: innerWidth < 640 ? 20 : 0,
+                    truncateBy: innerWidth < 640 ? 20 : undefined,
                     footNote: (
                       <div>
                         <P
@@ -263,7 +263,7 @@ export default function Slider() {
                     maxBarThickness: 64,
                     height: 520,
                     leftMargin: innerWidth < 640 ? 96 : 120,
-                    truncateBy: innerWidth < 640 ? 15 : 0,
+                    truncateBy: innerWidth < 640 ? 15 : undefined,
                     refValues: [
                       {
                         value: 1,
