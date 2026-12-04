@@ -1,5 +1,5 @@
 import { SingleGraphDashboard } from '@undp/data-viz/SingleGraphDashboard';
-import { P } from '@undp/design-system-react/Typography';
+import { H2, H4, H5, P } from '@undp/design-system-react/Typography';
 import { VizCarousel } from '@undp/design-system-react/VizCarousel';
 import {
   Tooltip,
@@ -7,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@undp/design-system-react/Tooltip';
+import { UnitChart } from '@undp/data-viz/UnitChart';
 
 export default function Slider() {
   return (
@@ -26,10 +27,10 @@ export default function Slider() {
           {
             content: (
               <div className='flex flex-col'>
-                <P className='font-bold text-[24px]!'>
+                <H4>
                   Globally, women remain underrepresented in the judiciary with
-                  significant regional variation.
-                </P>
+                  significant regional variation
+                </H4>
                 <P>
                   Globally, current women representation in the judiciary stands
                   at 0.88 falling short of reaching parity of 1. This gap is
@@ -42,7 +43,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-01.csv',
@@ -58,6 +59,8 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#04BAAB'],
                     animate: true,
+                    maxBarThickness: 32,
+                    height: 520,
                     refValues: [
                       {
                         value: 1,
@@ -66,7 +69,8 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 220,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
+                    truncateBy: innerWidth < 640 ? 20 : undefined,
                     footNote: (
                       <div>
                         <P
@@ -82,7 +86,7 @@ export default function Slider() {
                               <P
                                 size='sm'
                                 marginBottom='none'
-                                className='text-primary-gray-550 border-b border-dashed w-fit border-accent-dark-red border-b-2'
+                                className='text-primary-gray-550 border-dashed w-fit border-accent-dark-red border-b-2'
                               >
                                 Notes
                               </P>
@@ -125,11 +129,11 @@ export default function Slider() {
           {
             content: (
               <div className='flex flex-col'>
-                <P className='font-bold text-[24px]!'>
+                <H4>
                   Gender parity is primarily achieved in high-income countries
                   while middle and low-income countries continue to face unequal
-                  representation.
-                </P>
+                  representation
+                </H4>
                 <P>
                   Available data show that high-income countries have largely
                   achieved gender balance in the judiciary, with an overall
@@ -143,7 +147,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-02.csv',
@@ -159,6 +163,8 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#F96445'],
                     animate: true,
+                    maxBarThickness: 64,
+                    height: 520,
                     refValues: [
                       {
                         value: 1,
@@ -167,7 +173,7 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 120,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
                     footNote: (
                       <div>
                         <P
@@ -183,7 +189,7 @@ export default function Slider() {
                               <P
                                 size='sm'
                                 marginBottom='none'
-                                className='text-primary-gray-550 border-b border-dashed w-fit border-accent-dark-red border-b-2'
+                                className='text-primary-gray-550 border-dashed w-fit border-accent-dark-red border-b-2'
                               >
                                 Notes
                               </P>
@@ -222,10 +228,10 @@ export default function Slider() {
           {
             content: (
               <div className='flex flex-col'>
-                <P className='font-bold text-[24px]!'>
+                <H4>
                   Women remain disproportionately concentrated in lower-level
-                  courts within the judiciary.
-                </P>
+                  courts within the judiciary
+                </H4>
                 <P>
                   Disaggregated data by court level provide critical insight
                   into the career progression barriers and leadership
@@ -238,7 +244,7 @@ export default function Slider() {
               </div>
             ),
             viz: (
-              <div className='w-full h-full bg-primary-gray-100 min-h-[500px]'>
+              <div className='w-full h-full bg-primary-gray-100'>
                 <SingleGraphDashboard
                   dataSettings={{
                     dataURL: './data/slider/slide-03.csv',
@@ -254,6 +260,10 @@ export default function Slider() {
                     orientation: 'horizontal',
                     colors: ['#296DDF'],
                     animate: true,
+                    maxBarThickness: 64,
+                    height: 520,
+                    leftMargin: innerWidth < 640 ? 96 : 120,
+                    truncateBy: innerWidth < 640 ? 15 : undefined,
                     refValues: [
                       {
                         value: 1,
@@ -262,7 +272,6 @@ export default function Slider() {
                       },
                     ],
                     showTicks: false,
-                    leftMargin: 180,
                     footNote: (
                       <div>
                         <P
@@ -278,7 +287,7 @@ export default function Slider() {
                               <P
                                 size='sm'
                                 marginBottom='none'
-                                className='text-primary-gray-550 border-b border-dashed w-fit border-accent-dark-red border-b-2'
+                                className='text-primary-gray-550 border-dashed w-fit border-accent-dark-red border-b-2'
                               >
                                 Notes
                               </P>
@@ -314,8 +323,65 @@ export default function Slider() {
               </div>
             ),
           },
+          {
+            content: (
+              <div className='flex flex-col'>
+                <H4>
+                  Women head the highest court in just 22% of countries and
+                  territories covered
+                </H4>
+                <P>
+                  Across the 227 countries and territories covered by the
+                  dashboard, a woman heads the highest court in only 49. Even in
+                  regions where women have reached parity across the judiciary
+                  as a whole, they remain underrepresented at the top. This
+                  number underscores the existing barriers women face in
+                  reaching the highest level of judicial decision-making.
+                </P>
+              </div>
+            ),
+            viz: (
+              <div className='w-full h-full bg-primary-gray-100 [&_svg]:w-full [&_svg]:h-auto'>
+                <UnitChart
+                  data={[
+                    { label: 'Headed by a woman', value: 49 },
+                    { label: 'Headed by a man', value: 178 },
+                  ]}
+                  colors={['#04BAAB', '#DFDFE3']}
+                  totalNoOfDots={227}
+                  graphDescription={
+                    <div className='max-w-96'>
+                      <H2 className='text-[#04BAAB]' marginBottom='none'>
+                        22%
+                      </H2>
+                      <P size='base-responsive' marginBottom='none'>
+                        of countries and territories (49 of 227) have a woman as
+                        head of the highest court
+                      </P>
+                    </div>
+                  }
+                  size={450}
+                  gridSize={innerWidth < 640 ? 16 : 26}
+                  unitPadding={3}
+                  showColorScale={false}
+                  footNote={
+                    <P
+                      size='sm'
+                      marginBottom='none'
+                      className='text-primary-gray-550'
+                    >
+                      1 dot = 1 country or territory
+                      <br />
+                      Source: UNDP
+                    </P>
+                  }
+                  padding='1.5rem 3rem 1.5rem 1.5rem'
+                  ariaLabel='227 dots, one per country or territory. 49 are highlighted where a woman heads the highest court.'
+                />
+              </div>
+            ),
+          },
         ]}
-        vizWidth='base'
       />
     </div>
   );
